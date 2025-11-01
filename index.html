@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>화학1 2학기 기말 대비 LINK 테스트</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Inter 폰트 적용 (Tailwind의 기본 sans-serif 폰트 스택에 포함됨) */
+        body {
+            font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+        }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+    <!-- 전체 컨테이너 카드 -->
+    <div class="w-full max-w-4xl bg-white rounded-2xl shadow-2xl p-8 md:p-12 mx-auto">
+        
+        <!-- 헤더 섹션 -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-800">
+                차병건 1등 과학 연구소
+            </h1>
+            <h2 class="text-xl md:text-2xl font-semibold text-indigo-600 mt-2">
+                화학1 2학기 기말 대비 LINK 테스트
+            </h2>
+        </header>
+
+        <!-- 링크 그리드 섹션 -->
+        <main>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- 1. 동적평형 (비활성) -->
+                <a href="#" class="link-box bg-cyan-500 disabled-link">
+                    1회차 동적평형
+                    <span class="text-xs font-normal block mt-1">(준비 중)</span>
+                </a>
+
+                <!-- 2. 물의 자동이온화 (활성) -->
+                <a href="https://script.google.com/macros/s/AKfycbwYkSok76xqT52GWBF9HT96it9a9bUJIimRt_u9_EU1ZZv61YUIvKIVLJcjpjzIYgaetw/exec" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="link-box bg-blue-600 hover:bg-blue-700">
+                    2회차 물의 자동이온화
+                </a>
+
+                <!-- 3. 중화반응 (활성) -->
+                <a href="https://script.google.com/macros/s/AKfycbxUxFL9QN4f1lltGc3QpO9NCtW2XlzOWIQLNDjF7b7gQVqjt6TnFlxKXzYnSjTg0A69/exec" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="link-box bg-purple-600 hover:bg-purple-700">
+                    3회차 중화반응
+                </a>
+
+                <!-- 4. 산화환원 (활성) -->
+                <a href="https://script.google.com/macros/s/AKfycbwoEc9pNxylIByO-KJG7TzoU36VxTW5ivQAu-IoQDT1o8StQ_matSZ6ISN1DL-vFqeo2A/exec" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="link-box bg-green-600 hover:bg-green-700">
+                    4회차 산화환원
+                </a>
+
+                <!-- 5. 반응열 (비활성) -->
+                <a href="#" class="link-box bg-orange-500 disabled-link">
+                    5회차 반응열
+                    <span class="text-xs font-normal block mt-1">(준비 중)</span>
+                </a>
+
+                <!-- 6. 과제물 중간 점검 (활성) -->
+                <a href="https://script.google.com/macros/s/AKfycbytHSxw7OCKCLBsuB5eesPdWOGBzCkIUg3fAE78WNuDg5BNZJ99OpY4V1z9meMSq5c6Ew/exec" 
+                   target="_blank" 
+                   rel="noopener noreferrer" 
+                   class="link-box bg-red-500 hover:bg-red-600">
+                    과제물 중간 점검
+                </a>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- 비활성 링크 클릭 시 표시될 모달 -->
+    <div id="message-modal" class="fixed inset-0 w-full h-full bg-black bg-opacity-60 flex items-center justify-center z-50 hidden p-4">
+        <div class="bg-white p-8 rounded-xl shadow-xl text-center max-w-sm w-full">
+            <p id="message-text" class="text-gray-800 text-lg mb-6">이 링크는 아직 준비 중입니다.</p>
+            <button id="close-modal" class="w-full bg-indigo-600 text-white px-6 py-3 rounded-lg font-semibold hover:bg-indigo-700 transition-colors duration-200">
+                확인
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // 공통 링크 스타일 클래스 (Tailwind 유틸리티)
+        const linkBoxClasses = [
+            'block', 'p-6', 'md:p-8', 'text-center', 'rounded-xl', 'text-white', 
+            'text-lg', 'font-semibold', 'shadow-lg', 'transform', 
+            'transition-all', 'duration-300'
+        ];
+
+        // 활성 링크에만 호버 효과 추가
+        document.querySelectorAll('.link-box:not(.disabled-link)').forEach(link => {
+            link.classList.add('hover:scale-105', 'hover:shadow-xl');
+        });
+
+        // 비활성 링크에 스타일 추가
+        document.querySelectorAll('.disabled-link').forEach(link => {
+            link.classList.add('opacity-70', 'cursor-not-allowed');
+        });
+
+        // 비활성 링크 클릭 이벤트 처리 (alert() 대신 모달 사용)
+        const modal = document.getElementById('message-modal');
+        const closeModal = document.getElementById('close-modal');
+
+        document.querySelectorAll('.disabled-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault(); // href="#"로 인한 페이지 이동 방지
+                modal.classList.remove('hidden');
+            });
+        });
+
+        // 모달 닫기 버튼
+        closeModal.addEventListener('click', () => {
+            modal.classList.add('hidden');
+        });
+        
+        // 모달 바깥 영역 클릭 시 닫기
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.add('hidden');
+            }
+        });
+
+        // 모든 링크 상자에 기본 스타일 적용
+        document.querySelectorAll('.link-box').forEach(box => {
+            box.classList.add(...linkBoxClasses);
+        });
+    </script>
+
+</body>
+</html>
+
